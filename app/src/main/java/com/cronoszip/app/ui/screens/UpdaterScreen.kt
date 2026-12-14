@@ -105,7 +105,7 @@ fun UpdaterScreen(
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     SecondaryButton(text = if (update.checking) "Checking..." else "Check latest", modifier = Modifier.weight(1f), onClick = { viewModel.checkForUpdates() }, enabled = !update.checking && !update.downloading)
                     PrimaryButton(text = "Open GitHub releases", icon = Icons.Rounded.Download, modifier = Modifier.weight(1f), onClick = {
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/jacojayy/cronoszip/releases"))
+                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/Baldfrog231/CronosZipPlus/releases"))
                         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                         context.startActivity(intent)
                     })

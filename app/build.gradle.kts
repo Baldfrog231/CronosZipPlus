@@ -18,7 +18,11 @@ android {
         versionName = System.getenv("CRONOSZIP_VERSION_NAME") ?: "1.2.3"
 
         ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+            // Only package ABIs whose native core was actually built, so an APK
+            // never ships a slice that fails to load its library.
+            val jniLibs = file("src/main/jniLibs")
+            abiFilters += jniLibs.list().orEmpty()
+                .filter { File(jniLibs, "$it/libcronoszip_jni.so").isFile }
         }
     }
 

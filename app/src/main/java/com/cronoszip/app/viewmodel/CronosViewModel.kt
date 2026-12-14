@@ -14,6 +14,7 @@ import androidx.compose.runtime.setValue
 import androidx.core.content.FileProvider
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.cronoszip.app.ExtractionService
 import com.cronoszip.app.data.ArchiveConfig
 import com.cronoszip.app.data.ArchiveRepository
 import com.cronoszip.app.data.BrowserMode
@@ -308,6 +309,7 @@ class CronosViewModel(application: Application) : AndroidViewModel(application) 
             keepArchive = config.keepArchive,
             logs = listOf("Preparing extraction. Nothing has been changed yet."),
         )
+        runCatching { ExtractionService.start(getApplication()) }
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val summary = repository.extract(config) { event ->
@@ -370,6 +372,8 @@ class CronosViewModel(application: Application) : AndroidViewModel(application) 
                         )
                     }
                 }
+            } finally {
+                ExtractionService.stop(getApplication())
             }
         }
     }

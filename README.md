@@ -19,6 +19,8 @@
 
 CronosZip is a free, open-source archive extractor for Android, a port of [HatchZip](https://github.com/xevrion/hatchzip). It extracts ZIP, 7z, RAR, tar and split archives in place, for when there is not enough storage to extract an archive next to itself, such as a large game download on a nearly full device.
 
+**This is CronosZip+**, a fork by [Baldfrog231](https://github.com/Baldfrog231) of [jacojayy/cronoszip](https://github.com/jacojayy/cronoszip). It runs the extraction in a foreground service with a wake lock, so Android no longer throttles a long extraction to a crawl once the screen turns off or the app goes to the background, and it avoids re-creating the same output folder for every file. Releases are at [Baldfrog231/CronosZipPlus](https://github.com/Baldfrog231/CronosZipPlus/releases).
+
 A 180 GB game download that unpacks to 200 GB needs 380 GB of storage with WinRAR, 7-Zip or `unzip`, because the archive and everything extracted from it have to exist at the same time. CronosZip needs a little over 200 GB. It extracts the archive from the end and cuts each finished part off the archive file as it goes, so the space the archive gives back is reused for the next files.
 
 It checks that the extraction will fit before it changes anything, keeps a safety margin of free space the whole way through, and can be stopped or crash at any moment and pick up where it left off. It reads ZIP, 7z, tar, `.tar.gz`, RAR volume sets and split archives.
@@ -47,8 +49,8 @@ The extra space CronosZip needs beyond the output is about the size of the large
 With [Rust](https://rustup.rs) under [Termux](https://termux.dev) or an Android NDK toolchain:
 
 ```sh
-git clone https://github.com/jacojayy/cronoszip.git
-cd cronoszip
+git clone https://github.com/Baldfrog231/CronosZipPlus.git
+cd CronosZipPlus
 cargo build --release
 ```
 

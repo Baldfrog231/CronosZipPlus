@@ -1491,6 +1491,7 @@ impl Run<'_> {
                 on_bytes,
                 buf: vec![0; BUF_SIZE],
                 links: Vec::new(),
+                dir: None,
             };
             let mut worker = self
                 .job
@@ -1521,6 +1522,7 @@ impl Run<'_> {
                         on_bytes,
                         buf: vec![0; BUF_SIZE],
                         links: Vec::new(),
+                        dir: None,
                     };
                     (self.job.format.worker(threads), sink)
                 },
@@ -1758,6 +1760,10 @@ struct DiskSink<'a> {
     on_bytes: &'a (dyn Fn(u64) + Sync),
     buf: Vec<u8>,
     links: Vec<Link>,
+    /// The folder made for the previous entry: entries of one folder usually
+    /// follow each other, and making an existing folder again costs a round
+    /// trip on shared storage.
+    dir: Option<PathBuf>,
 }
 
 impl Sink for DiskSink<'_> {
@@ -1797,8 +1803,11 @@ impl DiskSink<'_> {
             Kind::File => {}
         }
 
-        if let Some(parent) = dest.parent() {
+        if let Some(parent) = dest.parent()
+            && self.dir.as_deref() != Some(parent)
+        {
             fs::create_dir_all(parent)?;
+            self.dir = Some(parent.to_path_buf());
         }
         let part = part_path(&dest);
         // Only a part file this call created is removed on failure.
